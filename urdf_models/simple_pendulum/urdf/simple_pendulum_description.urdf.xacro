@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="simple_pendulum_description">
+  <xacro:macro name="simple_pendulum_description" params="prefix:='' parent_link:=world xyz:='0 0 0' rpy:='0 0 0'">
+    <joint name="${parent_link}_to_${prefix}base_link_joint" type="fixed">
+      <parent link="${parent_link}"/>
+      <child link="${prefix}base_link"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+    </joint>
+    <link name="${prefix}base_link">
+      <!-- sw2robot material="6061 Alloy" appearance="metal/aluminum/satin finish aluminum" density="2700" inertia="solidworks" -->
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://simple_pendulum_description/meshes/BaseBlock_1.dae"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="-0.0625 1.636987241e-07 -3.59924681e-07" rpy="3.141591344 -1.570790568 3.141591344"/>
+        <geometry>
+          <box size="0.1 0.1 0.125"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="-0.05007844124 1.311726219e-07 -2.884073698e-07" rpy="0 0 0"/>
+        <mass value="2.70339"/>
+        <inertia ixx="0.00450003" ixy="3.50957e-11" ixz="-7.7181e-11" iyy="0.00451343" iyz="2.02142e-16" izz="0.00451343"/>
+      </inertial>
+    </link>
+    <link name="${prefix}PendulumRod_1">
+      <!-- sw2robot material="6061 Alloy" appearance="metal/aluminum/satin finish aluminum" density="2700" inertia="solidworks" -->
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://simple_pendulum_description/meshes/PendulumRod_1.dae"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.06953783784 0.2297052222 -0.01000000006" rpy="1.570796327 0 -0.2939562094"/>
+        <geometry>
+          <box size="0.02 0.02 0.5"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0.06988913893 0.2308656797 -0.01" rpy="0 0 0"/>
+        <mass value="0.537286"/>
+        <inertia ixx="0.010181" ixy="-0.0030712" ixz="1.98488e-19" iyy="0.000965632" iyz="6.48018e-19" izz="0.0111108"/>
+      </inertial>
+    </link>
+    <joint name="${prefix}BaseBlock_1__PendulumRod_1" type="continuous">
+      <origin xyz="-0.125 3.274178934e-07 -7.198890446e-07" rpy="3.141591344 -1.570790568 3.141591344"/>
+      <parent link="${prefix}base_link"/>
+      <child link="${prefix}PendulumRod_1"/>
+      <axis xyz="0 0 -1"/>
+      <!-- mates: CONCENTRIC, DISTANCE, CONCENTRIC, DISTANCE -->
+      <!-- sw2robot-note: geo: free rotation about mate axis (1 DOF); config sets continuous (inference said revolute) -->
+      <!-- sw2robot-drive: free; no motor on its axis -->
+      <dynamics damping="0.01" friction="0.05"/>
+    </joint>
+  </xacro:macro>
+</robot>

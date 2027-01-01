@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive URDF Assembly Studio | basha8022</title>
+    <style>
+        :root {
+            --panel: rgba(10, 16, 28, 0.88);
+            --border: #243552;
+            --text: #f3f6fb;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --green: #34d399;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            touch-action: none;
+            background: radial-gradient(circle at 50% 42%, #1e2b42 0%, #0d1422 60%, #070b14 100%);
+            color: var(--text);
+            font-family: "Segoe UI", system-ui, sans-serif;
+        }
+
+        #canvas-wrap,
+        #canvas-wrap canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            touch-action: none;
+            cursor: grab;
+        }
+
+        #canvas-wrap canvas:active {
+            cursor: grabbing;
+        }
+
+        .hud-top {
+            position: fixed;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+            z-index: 10;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            pointer-events: auto;
+            background: var(--panel);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-left: 3px solid var(--green);
+            color: var(--text);
+            font-family: var(--mono);
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .pill span {
+            color: var(--accent);
+        }
+
+        .hud-btns {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            pointer-events: auto;
+            cursor: pointer;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: var(--mono);
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: 0.15s;
+        }
+
+        .btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn.active {
+            border-color: rgba(52, 211, 153, 0.7);
+            color: var(--green);
+            background: rgba(52, 211, 153, 0.12);
+        }
+
+        /* Quick CAD Orthographic / Iso View Bar */
+        .view-bar {
+            position: fixed;
+            top: 42px;
+            left: 8px;
+            display: flex;
+            gap: 4px;
+            z-index: 10;
+        }
+
+        .vbtn {
+            cursor: pointer;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 6px;
+            border-radius: 5px;
+            transition: 0.15s;
+        }
+
+        .vbtn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .controls-panel {
+            position: fixed;
+            bottom: 8px;
+            left: 8px;
+            right: 8px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 10px;
+            z-index: 10;
+            max-height: 96px;
+            overflow-y: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .joint-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1 1 180px;
+            font-family: var(--mono);
+            font-size: 10.5px;
+        }
+
+        .joint-row label {
+            color: var(--muted);
+            min-width: 64px;
+            max-width: 115px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .joint-row input[type="range"] {
+            flex: 1;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .joint-val {
+            color: var(--accent);
+            min-width: 40px;
+            text-align: right;
+        }
+
+        #status {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--mono);
+            font-size: 11.5px;
+            color: var(--muted);
+            pointer-events: none;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+
+    <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/",
+      "urdf-loader": "https://cdn.jsdelivr.net/npm/urdf-loader@0.13.1/src/URDFLoader.js"
+    }
+  }
+  </script>
+</head>
+
+<body>
+    <div class="hud-top">
+        <span class="pill" id="titlePill">basha8022 <span>// urdf</span></span>
+        <div class="hud-btns">
+            <button class="btn active" id="orbitBtn" title="Toggle 360 degree camera rotation">&#8635; 360&deg;</button>
+            <button class="btn active" id="playBtn" title="Toggle joint motion">&#10074;&#10074; Move</button>
+            <button class="btn" id="resetBtn">Reset</button>
+        </div>
+    </div>
+
+    <div class="view-bar">
+        <button class="vbtn" data-view="iso">Iso</button>
+        <button class="vbtn" data-view="front">Front</button>
+        <button class="vbtn" data-view="side">Side</button>
+        <button class="vbtn" data-view="top">Top</button>
+    </div>
+
+    <div id="status">Loading URDF assembly &amp; meshes...</div>
+    <div id="canvas-wrap"></div>
+    <div class="controls-panel" id="jointControls" style="display:none;"></div>
+
+    <script type="module">
+        import * as THREE from "three";
+        import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+        import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
+        import { ColladaLoader } from "three/examples/jsm/loaders/ColladaLoader.js";
+        import URDFLoader from "urdf-loader";
+
+        const params = new URLSearchParams(window.location.search);
+        const pkg = params.get("pkg") || "simple_pendulum";
+        const urdfFile = params.get("urdf") || `${pkg}.urdf`;
+        const urdfUrl = `./urdf_models/${pkg}/urdf/${urdfFile}`;
+
+        document.getElementById("titlePill").innerHTML = `basha8022 <span>// ${pkg}</span>`;
+
+        const wrap = document.getElementById("canvas-wrap");
+        const scene = new THREE.Scene();
+
+        const initW = Math.max(wrap.clientWidth, 240);
+        const initH = Math.max(wrap.clientHeight, 240);
+        const camera = new THREE.PerspectiveCamera(42, initW / initH, 0.005, 100);
+        camera.position.set(0.8, 0.55, 0.95);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(initW, initH);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.05;
+        wrap.appendChild(renderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.08;
+        controls.enableRotate = true;
+        controls.enableZoom = true;
+        controls.enablePan = true;
+        controls.minPolarAngle = 0;
+        controls.maxPolarAngle = Math.PI;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 1.6;
+
+        scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x1e293b, 1.45));
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
+        keyLight.position.set(3, 5, 4);
+        scene.add(keyLight);
+        const fillLight = new THREE.DirectionalLight(0x7dd3fc, 0.85);
+        fillLight.position.set(-4, 2, -3);
+        scene.add(fillLight);
+
+        const grid = new THREE.GridHelper(2, 20, 0x38bdf8, 0x1e293b);
+        grid.material.opacity = 0.25;
+        grid.material.transparent = true;
+        scene.add(grid);
+
+        const aluminumMat = new THREE.MeshStandardMaterial({
+            color: 0xcbd5e1,
+            metalness: 0.55,
+            roughness: 0.34,
+            side: THREE.DoubleSide
+        });
+
+        let robot = null;
+        let movableJoints = [];
+        let isPlaying = true;
+        let simTime = 0;
+        let baseRadius = 0.35;
+        let userMovedCamera = false;
+
+        function getFitDistance() {
+            const w = Math.max(wrap.clientWidth, 1);
+            const h = Math.max(wrap.clientHeight, 1);
+            const aspect = w / h;
+            const vFov = THREE.MathUtils.degToRad(camera.fov);
+            const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+            const distV = baseRadius / Math.sin(vFov / 2);
+            const distH = baseRadius / Math.sin(hFov / 2);
+            return Math.max(distV, distH) * 1.28;
+        }
+
+        function setCameraView(viewName, stopOrbit = true) {
+            if (stopOrbit) {
+                controls.autoRotate = false;
+                updateOrbitBtn();
+            }
+            const d = getFitDistance();
+            const dirs = {
+                iso: new THREE.Vector3(0.75, 0.52, 0.85),
+                front: new THREE.Vector3(0, 0.08, 1),
+                side: new THREE.Vector3(1, 0.08, 0),
+                top: new THREE.Vector3(0, 1, 0.001)
+            };
+            const dir = (dirs[viewName] || dirs.iso).clone().normalize();
+            camera.position.copy(dir.multiplyScalar(d));
+            camera.near = Math.max(0.001, d / 100);
+            camera.far = Math.max(100, d * 50);
+            camera.updateProjectionMatrix();
+            controls.target.set(0, 0, 0);
+            controls.update();
+        }
+
+        function frameModel(forceResetCamera = false) {
+            if (!robot) return;
+
+            // Measure cleanly at rest (0 deg) so swinging rods never shift the base off-center
+            const saved = movableJoints.map(([name, j]) => [name, j.angle ?? 0]);
+            movableJoints.forEach(([name]) => robot.setJointValue(name, 0));
+
+            robot.position.set(0, 0, 0);
+            robot.updateMatrixWorld(true);
+
+            const box = new THREE.Box3().setFromObject(robot);
+            if (!box.isEmpty()) {
+                const size = box.getSize(new THREE.Vector3());
+                const center = box.getCenter(new THREE.Vector3());
+                robot.position.sub(center);
+
+                const sphere = new THREE.Sphere();
+                box.getBoundingSphere(sphere);
+                baseRadius = Math.max(sphere.radius, 0.05);
+                grid.position.y = -size.y * 0.62;
+
+                if (forceResetCamera || !userMovedCamera) {
+                    setCameraView("iso", false);
+                }
+            }
+
+            // Restore current joint positions
+            saved.forEach(([name, val]) => robot.setJointValue(name, val));
+        }
+
+        function updateOrbitBtn() {
+            const btn = document.getElementById("orbitBtn");
+            btn.classList.toggle("active", controls.autoRotate);
+        }
+
+        function updatePlayBtn() {
+            const btn = document.getElementById("playBtn");
+            btn.classList.toggle("active", isPlaying);
+            btn.innerHTML = isPlaying ? "&#10074;&#10074; Move" : "&#9654; Move";
+        }
+
+        // Pause auto-orbit when user grabs & drags manually
+        controls.addEventListener("start", () => {
+            userMovedCamera = true;
+            if (controls.autoRotate) {
+                controls.autoRotate = false;
+                updateOrbitBtn();
+            }
+        });
+
+        document.getElementById("orbitBtn").addEventListener("click", () => {
+            controls.autoRotate = !controls.autoRotate;
+            updateOrbitBtn();
+        });
+
+        document.getElementById("playBtn").addEventListener("click", () => {
+            isPlaying = !isPlaying;
+            updatePlayBtn();
+        });
+
+        document.getElementById("resetBtn").addEventListener("click", () => {
+            isPlaying = false;
+            userMovedCamera = false;
+            controls.autoRotate = true;
+            updatePlayBtn();
+            updateOrbitBtn();
+            movableJoints.forEach(([name, j]) => {
+                if (robot) robot.setJointValue(name, 0);
+                if (j._ui) {
+                    j._ui.input.value = 0;
+                    j._ui.valEl.innerHTML = j._ui.isLinear ? "0.000m" : "0&deg;";
+                }
+            });
+            frameModel(true);
+        });
+
+        document.querySelectorAll(".vbtn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                userMovedCamera = true;
+                setCameraView(btn.dataset.view, true);
+            });
+        });
+
+        function buildJointUI(loadedRobot) {
+            const panel = document.getElementById("jointControls");
+            movableJoints = Object.entries(loadedRobot.joints)
+                .filter(([, j]) => ["revolute", "continuous", "prismatic"].includes(j.jointType));
+
+            panel.style.display = "flex";
+            panel.innerHTML = "";
+
+            if (!movableJoints.length) {
+                panel.innerHTML = `<span style="font-family:var(--mono);font-size:10.5px;color:var(--muted);">Drag to rotate 360&deg; &bull; Scroll/pinch to zoom</span>`;
+                return;
+            }
+
+            movableJoints.forEach(([name, joint]) => {
+                const isLinear = joint.jointType === "prismatic";
+                const hasLimits = joint.limit && Number.isFinite(joint.limit.lower) && Number.isFinite(joint.limit.upper) && joint.limit.lower !== joint.limit.upper;
+                const min = hasLimits ? joint.limit.lower : (isLinear ? -0.1 : -Math.PI);
+                const max = hasLimits ? joint.limit.upper : (isLinear ? 0.1 : Math.PI);
+
+                const row = document.createElement("div");
+                row.className = "joint-row";
+                row.innerHTML = `
+          <label title="${name}">${name}</label>
+          <input type="range" min="${min}" max="${max}" step="${(max - min) / 200}" value="0" />
+          <span class="joint-val">0${isLinear ? "m" : "&deg;"}</span>
+        `;
+                const input = row.querySelector("input");
+                const valEl = row.querySelector(".joint-val");
+
+                input.addEventListener("input", () => {
+                    isPlaying = false;
+                    updatePlayBtn();
+                    const v = parseFloat(input.value);
+                    loadedRobot.setJointValue(name, v);
+                    valEl.innerHTML = isLinear ? `${v.toFixed(3)}m` : `${Math.round(v * 180 / Math.PI)}&deg;`;
+                });
+
+                joint._ui = { input, valEl, min, max, isLinear };
+                panel.appendChild(row);
+            });
+        }
+
+        const manager = new THREE.LoadingManager();
+        const loader = new URDFLoader(manager);
+        loader.packages = () => `./urdf_models/${pkg}`;
+
+        // Compatible with both 3-arg and 4-arg urdf-loader callbacks
+        loader.loadMeshCb = (path, mgr, arg3, arg4) => {
+            const onComplete = typeof arg3 === "function" ? arg3 : arg4;
+            const lower = path.toLowerCase();
+
+            const finish = (obj, err) => {
+                onComplete(obj, err);
+                if (obj) requestAnimationFrame(() => frameModel(false));
+            };
+
+            if (lower.endsWith(".stl")) {
+                new STLLoader(mgr).load(
+                    path,
+                    geo => {
+                        geo.computeVertexNormals();
+                        finish(new THREE.Mesh(geo, aluminumMat.clone()));
+                    },
+                    undefined,
+                    err => finish(null, err)
+                );
+            } else if (lower.endsWith(".dae")) {
+                new ColladaLoader(mgr).load(
+                    path,
+                    res => {
+                        const root = res.scene;
+                        root.rotation.set(0, 0, 0);
+                        const toRemove = [];
+                        root.traverse(child => {
+                            if (child.isLight || child.isCamera) {
+                                toRemove.push(child);
+                            } else if (child.isMesh) {
+                                if (child.geometry && !child.geometry.attributes.normal) {
+                                    child.geometry.computeVertexNormals();
+                                }
+                                child.material = aluminumMat.clone();
+                            }
+                        });
+                        toRemove.forEach(n => n.parent && n.parent.remove(n));
+                        finish(root);
+                    },
+                    undefined,
+                    err => finish(null, err)
+                );
+            } else {
+                finish(null);
+            }
+        };
+
+        manager.onLoad = () => frameModel(false);
+
+        loader.load(
+            urdfUrl,
+            loaded => {
+                robot = loaded;
+                robot.rotation.x = -Math.PI / 2;
+                scene.add(robot);
+                document.getElementById("status").style.display = "none";
+                buildJointUI(robot);
+                updatePlayBtn();
+                updateOrbitBtn();
+                frameModel(true);
+            },
+            undefined,
+            () => {
+                document.getElementById("status").textContent =
+                    `Could not load ${urdfUrl}. Check exact folder & filename casing inside urdf_models/.`;
+            }
+        );
+
+        // ResizeObserver fixes small-card iframe sizing immediately on load & rotation
+        function handleResize() {
+            const w = wrap.clientWidth;
+            const h = wrap.clientHeight;
+            if (!w || !h) return;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+            if (!userMovedCamera && robot) setCameraView("iso", false);
+        }
+        new ResizeObserver(handleResize).observe(wrap);
+        window.addEventListener("resize", handleResize);
+
+        const clock = new THREE.Clock();
+        function animate() {
+            requestAnimationFrame(animate);
+            const dt = Math.min(clock.getDelta(), 0.1);
+            if (robot && isPlaying && movableJoints.length) {
+                simTime += dt;
+                movableJoints.forEach(([name, j], idx) => {
+                    const { min, max, input, valEl, isLinear } = j._ui;
+                    const mid = (min + max) / 2;
+                    const amp = (max - min) * 0.38;
+                    const val = mid + Math.sin(simTime * 1.6 + idx) * amp;
+                    robot.setJointValue(name, val);
+                    input.value = val;
+                    valEl.innerHTML = isLinear ? `${val.toFixed(3)}m` : `${Math.round(val * 180 / Math.PI)}&deg;`;
+                });
+            }
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+</body>
+
+</html>

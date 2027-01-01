@@ -1,0 +1,13 @@
+.vscode/
+Thumbs.db
+.DS_Store
+~$*
+*.FCBak
+*.FCStd1
+*.SLDPRT.bak
+*.SLDASM.bak
+*.SLDDRW.bak
+*.mp4
+*.mov
+*.avi
+*.coppelia.urdf

@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shaik Rahamath Basha | Mechanical CAD & Robotics Portfolio</title>
+
+    <!-- Crisp Geometric 'b' Search-Bar & Browser Tab Logo (Safe  No Personal Photo) -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14' stroke='%2338bdf8' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='800' font-size='34' fill='%2338bdf8'%3Eb%3C/text%3E%3Ccircle cx='50' cy='14' r='5' fill='%2334d399'/%3E%3C/svg%3E" />
+
+    <!-- Engineering Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Google model-viewer v4.4.0 for Interactive 3D CAD Inspection -->
+    <script type="module"
+        src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+
+    <style>
+        :root {
+            --bg: #070b14;
+            --surface: #0f1624;
+            --surface-alt: #151f33;
+            --border: #22304a;
+            --border-strong: #33486e;
+            --text: #f3f6fb;
+            --text-soft: #cbd5e1;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.11);
+            --green: #34d399;
+            --amber: #fbbf24;
+            --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+            --font-body: "Inter", system-ui, -apple-system, sans-serif;
+            --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg);
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.028) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.028) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* Sticky Navigation Bar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(7, 11, 20, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar-inner {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .brand-mark {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .brand-mark span {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.4rem;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Segregated Page Sections */
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4.5rem;
+        }
+
+        .page-section {
+            margin-top: 4.25rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(34, 48, 74, 0.75);
+            scroll-margin-top: 80px;
+        }
+
+        .section-head {
+            margin-bottom: 1.75rem;
+        }
+
+        .section-eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 1.4px;
+            margin-bottom: 0.35rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            color: var(--text);
+        }
+
+        /* Hero Card */
+        header {
+            position: relative;
+            background: linear-gradient(155deg, var(--surface), var(--surface-alt));
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: clamp(1.6rem, 3.5vw, 2.75rem);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            scroll-margin-top: 90px;
+        }
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .hero-main {
+            flex: 1;
+            min-width: min(100%, 420px);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            font-family: var(--font-mono);
+            font-weight: 500;
+            color: var(--green);
+            background: rgba(52, 211, 153, 0.09);
+            border: 1px solid rgba(52, 211, 153, 0.28);
+            padding: 0.32rem 0.78rem;
+            border-radius: 999px;
+            margin-bottom: 1.15rem;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            line-height: 1.15;
+        }
+
+        .role {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1.04rem;
+            margin: 0.65rem 0 1rem;
+            line-height: 1.45;
+        }
+
+        .bio {
+            color: var(--text-soft);
+            max-width: 650px;
+            font-size: 0.96rem;
+            line-height: 1.7;
+        }
+
+        /* Engineering Seal & Stats */
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1.1rem;
+        }
+
+        .title-stamp {
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-left: 4px solid var(--green);
+            background: rgba(7, 11, 20, 0.76);
+            border-radius: 10px;
+            padding: 0.55rem 1rem;
+            font-family: var(--font-mono);
+            text-align: right;
+        }
+
+        .title-stamp .stamp-main {
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            color: var(--text);
+        }
+
+        .title-stamp .stamp-main em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .title-stamp .stamp-sub {
+            font-size: 0.7rem;
+            color: var(--muted);
+            letter-spacing: 0.5px;
+            margin-top: 0.12rem;
+        }
+
+        .stats {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: rgba(7, 11, 20, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.8rem 1.05rem;
+            min-width: 108px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: var(--font-mono);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-top: 0.2rem;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin: 1.65rem 0 1.75rem;
+            padding-top: 1.4rem;
+            border-top: 1px solid rgba(34, 48, 74, 0.7);
+        }
+
+        .skill-tag {
+            font-size: 0.78rem;
+            font-family: var(--font-mono);
+            font-weight: 500;
+            color: var(--text-soft);
+            background: var(--accent-soft);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            padding: 0.32rem 0.72rem;
+            border-radius: 7px;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            padding: 0.56rem 1.02rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid var(--border-strong);
+            color: var(--text);
+            background: var(--surface-alt);
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.15s, background 0.2s;
+        }
+
+        .btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #070b14;
+            border-color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: #7dd3fc;
+        }
+
+        .btn-step {
+            border-color: rgba(52, 211, 153, 0.45);
+            color: var(--green);
+        }
+
+        .btn-step:hover {
+            background: rgba(52, 211, 153, 0.12);
+            border-color: var(--green);
+        }
+
+        .btn-video {
+            border-color: rgba(251, 191, 36, 0.45);
+            color: var(--amber);
+        }
+
+        .btn-video:hover {
+            background: rgba(251, 191, 36, 0.12);
+            border-color: var(--amber);
+        }
+
+        /* Capabilities & Education */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.35rem;
+        }
+
+        .pillar-card,
+        .edu-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            transition: border-color 0.2s;
+        }
+
+        .pillar-card:hover,
+        .edu-card:hover {
+            border-color: var(--border-strong);
+        }
+
+        .pillar-code {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.55rem;
+        }
+
+        .pillar-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin-bottom: 0.55rem;
+        }
+
+        .pillar-card p,
+        .edu-card p {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.68;
+        }
+
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+            gap: 1.35rem;
+        }
+
+        .edu-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .edu-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.08rem;
+            font-weight: 700;
+        }
+
+        .edu-period {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--green);
+            font-weight: 600;
+        }
+
+        .edu-inst {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.65rem;
+        }
+
+        /* Filter & Search Toolbar */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.85rem;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+
+        .tab {
+            background: var(--surface);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 9px;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab.active,
+        .tab:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .search-box {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 0.55rem 0.95rem;
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            width: min(100%, 290px);
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: var(--accent);
+        }
+
+        /* Project Cards Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+            gap: 1.75rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            border-color: rgba(56, 189, 248, 0.55);
+            transform: translateY(-3px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Studio CAD & URDF Viewport */
+        .media-wrap {
+            position: relative;
+            width: 100%;
+            height: 285px;
+            background: radial-gradient(circle at 50% 42%, #1e2b42 0%, #0d1422 58%, #070b14 100%);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .media-wrap.is-urdf {
+            height: 325px;
+        }
+
+        .media-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 12px;
+            cursor: zoom-in;
+        }
+
+        .media-wrap model-viewer {
+            width: 100%;
+            height: 100%;
+            --poster-color: transparent;
+        }
+
+        .badge-id {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(7, 11, 20, 0.84);
+            border: 1px solid var(--border-strong);
+            color: var(--accent);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.24rem 0.6rem;
+            border-radius: 6px;
+            z-index: 3;
+        }
+
+        .viewport-controls {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            gap: 0.4rem;
+            z-index: 3;
+        }
+
+        .vp-btn {
+            background: rgba(7, 11, 20, 0.86);
+            border: 1px solid var(--border-strong);
+            color: var(--text-soft);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.26rem 0.56rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .vp-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .vp-btn-accent {
+            border-color: rgba(56, 189, 248, 0.55);
+            color: var(--accent);
+        }
+
+        .spin-hint {
+            position: absolute;
+            bottom: 10px;
+            left: 12px;
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            color: var(--muted);
+            background: rgba(7, 11, 20, 0.72);
+            border: 1px solid rgba(34, 48, 74, 0.8);
+            padding: 0.18rem 0.5rem;
+            border-radius: 5px;
+            pointer-events: none;
+            z-index: 3;
+            transition: opacity 0.35s;
+        }
+
+        /* Lowercase basha8022 Watermark + Corner Seal */
+        .wm-diagonal {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            user-select: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .wm-diagonal span {
+            font-family: var(--font-mono);
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: 5px;
+            color: rgba(148, 163, 184, 0.11);
+            transform: rotate(-22deg);
+            white-space: nowrap;
+        }
+
+        .wm-stamp {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            pointer-events: none;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            color: var(--text);
+            background: rgba(7, 11, 20, 0.84);
+            border: 1px solid rgba(56, 189, 248, 0.42);
+            border-left: 3px solid var(--green);
+            padding: 0.2rem 0.55rem;
+            border-radius: 5px;
+            z-index: 3;
+            user-select: none;
+        }
+
+        .placeholder {
+            text-align: center;
+            padding: 1.25rem;
+            color: var(--muted);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+        }
+
+        .placeholder strong {
+            display: block;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+            font-size: 0.86rem;
+        }
+
+        /* Card Content */
+        .card-body {
+            padding: 1.45rem 1.5rem 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-cat {
+            font-size: 0.72rem;
+            font-family: var(--font-mono);
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            margin-bottom: 0.4rem;
+        }
+
+        .card h3 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 0.85rem;
+        }
+
+        .spec-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .spec-chip {
+            font-family: var(--font-mono);
+            font-size: 0.71rem;
+            color: var(--text-soft);
+            background: rgba(21, 31, 51, 0.9);
+            border: 1px solid var(--border);
+            padding: 0.2rem 0.52rem;
+            border-radius: 5px;
+        }
+
+        .specs {
+            list-style: none;
+            font-size: 0.87rem;
+            color: var(--muted);
+            margin-bottom: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .specs strong {
+            color: var(--text-soft);
+            font-weight: 600;
+        }
+
+        .card-actions {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(34, 48, 74, 0.7);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+
+        /* Master CAD Index Table */
+        .table-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            min-width: 700px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 1rem 1.15rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--surface-alt);
+            color: var(--muted);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        td a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            margin-right: 0.85rem;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+        }
+
+        td a:hover {
+            text-decoration: underline;
+        }
+
+        .mono {
+            font-family: var(--font-mono);
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        /* Full-Screen 3D Inspector & Render Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 7, 14, 0.94);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-box {
+            position: relative;
+            max-width: 1020px;
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 16px;
+            padding: 1.25rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .lightbox-media {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            background: radial-gradient(circle at 50% 42%, #1e2b42 0%, #0d1422 58%, #070b14 100%);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .lightbox-media img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            padding: 16px;
+        }
+
+        .lightbox-media model-viewer {
+            width: 100%;
+            height: 100%;
+        }
+
+        .lightbox-cap {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .lightbox-tools {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            margin-top: 4.5rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+            color: var(--muted);
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        @media (max-width: 680px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-right {
+                align-items: flex-start;
+                width: 100%;
+            }
+
+            .title-stamp {
+                text-align: left;
+            }
+
+            .container {
+                padding: 1.5rem 1rem 3.5rem;
+            }
+
+            .page-section {
+                margin-top: 3rem;
+                padding-top: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="topbar">
+        <div class="topbar-inner">
+            <a class="brand-mark" href="#overview" id="navBrand">Shaik Rahamath Basha <span>// portfolio</span></a>
+            <div class="nav-links">
+                <a href="#overview">Overview</a>
+                <a href="#capabilities">Capabilities</a>
+                <a href="#education">Education</a>
+                <a href="#projects">Projects</a>
+                <a href="#cad-index">CAD Index</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header id="overview"></header>
+
+        <section class="page-section" id="capabilities">
+            <div class="section-head">
+                <div class="section-eyebrow">01 // CORE CAPABILITIES</div>
+                <h2 class="section-title">Mechanical Design to Hardware Execution</h2>
+            </div>
+            <div class="pillars-grid" id="highlightsGrid"></div>
+        </section>
+
+        <section class="page-section" id="education">
+            <div class="section-head">
+                <div class="section-eyebrow">02 // EDUCATION &amp; CREDENTIALS</div>
+                <h2 class="section-title">Academic Background</h2>
+            </div>
+            <div class="edu-grid" id="educationGrid"></div>
+        </section>
+
+        <section class="page-section" id="projects">
+            <div class="section-head">
+                <div class="section-eyebrow">03 // ENGINEERING ARCHIVE</div>
+                <h2 class="section-title">CAD Models, Moving Assemblies &amp; Systems</h2>
+            </div>
+
+            <div class="toolbar">
+                <div class="tabs" id="filterTabs">
+                    <button class="tab active" data-cat="all">All Projects</button>
+                    <button class="tab" data-cat="cad">CAD &amp; Parts</button>
+                    <button class="tab" data-cat="assembly">Assemblies &amp; URDF</button>
+                    <button class="tab" data-cat="robotics">Robotics &amp; Simulation</button>
+                    <button class="tab" data-cat="embedded">Embedded C++ &amp; HIL</button>
+                </div>
+                <input class="search-box" id="searchInput" type="search"
+                    placeholder="Search pendulum, URDF, STEP, ESP32..." />
+            </div>
+
+            <main class="grid" id="projectGrid"></main>
+        </section>
+
+        <section class="page-section" id="cad-index">
+            <div class="section-head">
+                <div class="section-eyebrow">04 // DIRECT DOWNLOADS</div>
+                <h2 class="section-title">Master CAD, URDF &amp; Engineering Files Index</h2>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Model / System</th>
+                            <th>CAD / Stack</th>
+                            <th>Material / Specs</th>
+                            <th>Direct Files &amp; Media</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cadTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <span>&copy; 2027 Shaik Rahamath Basha &bull; Stamp: <strong
+                    style="color:var(--accent);font-family:var(--font-mono);" id="footerStamp">basha8022</strong></span>
+            <span style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+                <span id="liveVisits" class="mono"></span>
+                <span>Auto-deployed via GitHub Pages &bull; ISO STEP AP214 &amp; URDF</span>
+            </span>
+        </footer>
+    </div>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <div class="lightbox-box">
+            <div class="lightbox-media" id="lbMedia"></div>
+            <div class="lightbox-cap">
+                <div>
+                    <strong id="lbTitle"></strong>
+                    <span class="mono" style="margin-left:0.75rem;" id="lbStamp"></span>
+                </div>
+                <div class="lightbox-tools" id="lbTools"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./projects.js"></script>
+    <script>
+        const CAT_LABELS = {
+            cad: "CAD & Mechanical Design",
+            assembly: "Moving Assemblies & URDF",
+            robotics: "Robotics & Physics Sim",
+            embedded: "Embedded C++ & HIL"
+        };
+
+        const FINISH_ORDER = ["al", "steel", "cad"];
+        const FINISH_LABELS = { al: "Al 6061", steel: "Steel", cad: "CAD" };
+        const FINISH_PRESETS = {
+            al: { color: [0.76, 0.79, 0.84, 1.0], metallic: 0.82, roughness: 0.30 },
+            steel: { color: [0.46, 0.51, 0.58, 1.0], metallic: 0.88, roughness: 0.26 }
+        };
+
+        let currentCategory = "all";
+        let searchQuery = "";
+
+        function trackEvent(eventName) {
+            if (window.goatcounter && typeof window.goatcounter.count === "function") {
+                window.goatcounter.count({ path: eventName, event: true });
+            }
+        }
+
+        function getLiveProjects() {
+            return PROJECTS.filter(p => p.published !== false);
+        }
+
+        function applyFinish(mv, finishKey) {
+            if (!mv || !mv.model || !mv.model.materials) return;
+            try {
+                if (!mv._origMats) {
+                    mv._origMats = mv.model.materials.map(m => ({
+                        color: m.pbrMetallicRoughness.baseColorFactor
+                            ? [...m.pbrMetallicRoughness.baseColorFactor]
+                            : [0.85, 0.85, 0.85, 1.0],
+                        metallic: m.pbrMetallicRoughness.metallicFactor,
+                        roughness: m.pbrMetallicRoughness.roughnessFactor
+                    }));
+                }
+                mv.model.materials.forEach((m, i) => {
+                    if (finishKey === "cad") {
+                        const orig = mv._origMats[i];
+                        m.pbrMetallicRoughness.setBaseColorFactor(orig.color);
+                        m.pbrMetallicRoughness.setMetallicFactor(orig.metallic);
+                        m.pbrMetallicRoughness.setRoughnessFactor(orig.roughness);
+                    } else {
+                        const preset = FINISH_PRESETS[finishKey] || FINISH_PRESETS.al;
+                        m.pbrMetallicRoughness.setBaseColorFactor(preset.color);
+                        m.pbrMetallicRoughness.setMetallicFactor(preset.metallic);
+                        m.pbrMetallicRoughness.setRoughnessFactor(preset.roughness);
+                    }
+                });
+            } catch (e) { }
+        }
+
+        function bindModelViewer(containerEl, initialFinish) {
+            const mv = containerEl.querySelector("model-viewer");
+            if (!mv) return;
+            mv.dataset.finish = initialFinish || "al";
+            mv.addEventListener("load", () => applyFinish(mv, mv.dataset.finish));
+
+            const hint = containerEl.closest(".media-wrap")?.querySelector(".spin-hint");
+            if (hint) {
+                mv.addEventListener("pointerdown", () => { hint.style.opacity = "0"; }, { once: true });
+            }
+        }
+
+        function renderHero() {
+            const live = getLiveProjects();
+            const total = live.length;
+            const cadCount = live.filter(p => p.hasStep || p.urdfPkg).length;
+            const codeCount = live.filter(p => p.codeUrl).length;
+
+            document.getElementById("navBrand").innerHTML = `${PROFILE.name} <span>// portfolio</span>`;
+            document.getElementById("footerStamp").textContent = PROFILE.watermark;
+
+            const buttons = [];
+            if (PROFILE.pdfPortfolio) buttons.push(`<a class="btn btn-primary" href="${PROFILE.pdfPortfolio}" target="_blank" onclick="trackEvent('dl-pdf-portfolio')">4-Page PDF Portfolio</a>`);
+            if (PROFILE.resumeUrl) buttons.push(`<a class="btn btn-primary" href="${PROFILE.resumeUrl}" target="_blank" onclick="trackEvent('dl-resume')">1-Page Resume (PDF)</a>`);
+            buttons.push(`<a class="btn" href="${PROFILE.github}" target="_blank" onclick="trackEvent('click-github-profile')">GitHub Profile</a>`);
+            if (PROFILE.linkedin) buttons.push(`<a class="btn" href="${PROFILE.linkedin}" target="_blank" onclick="trackEvent('click-linkedin')">LinkedIn</a>`);
+
+            document.getElementById("overview").innerHTML = `
+        <div class="hero-top">
+          <div class="hero-main">
+            <div class="status-pill"><span class="dot"></span> ${PROFILE.availability}</div>
+            <h1>${PROFILE.name}</h1>
+            <p class="role">${PROFILE.role}</p>
+            <p class="bio">${PROFILE.bio}</p>
+          </div>
+          <div class="hero-right">
+            <div class="title-stamp">
+              <div class="stamp-main">${PROFILE.watermark} <em>// eng</em></div>
+              <div class="stamp-sub">cad &bull; robotics &bull; ${PROFILE.location.toLowerCase()}</div>
+            </div>
+            <div class="stats">
+              <div class="stat-box"><div class="stat-num">${total}</div><div class="stat-label">Live Projects</div></div>
+              <div class="stat-box"><div class="stat-num">${cadCount}</div><div class="stat-label">CAD / URDF</div></div>
+              <div class="stat-box"><div class="stat-num">${codeCount}</div><div class="stat-label">Code Links</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="skills">
+          ${PROFILE.skills.map(s => `<span class="skill-tag">${s}</span>`).join("")}
+        </div>
+        <div class="btn-row">${buttons.join("")}</div>
+      `;
+        }
+
+        function renderHighlights() {
+            document.getElementById("highlightsGrid").innerHTML = HIGHLIGHTS.map(h => `
+        <div class="pillar-card">
+          <div class="pillar-code">${h.code}</div>
+          <h3>${h.title}</h3>
+          <p>${h.desc}</p>
+        </div>
+      `).join("");
+        }
+
+        function renderEducation() {
+            document.getElementById("educationGrid").innerHTML = EDUCATION.map(e => `
+        <div class="edu-card">
+          <div class="edu-top">
+            <h3>${e.degree}</h3>
+            <span class="edu-period">${e.period}</span>
+          </div>
+          <div class="edu-inst">${e.institute}</div>
+          <p>${e.details}</p>
+        </div>
+      `).join("");
+        }
+
+        function handleImgError(imgEl, expectedPath) {
+            imgEl.parentElement.innerHTML = `<div class="placeholder"><strong>Waiting for Render</strong>Expected: ${expectedPath}</div>`;
+        }
+
+        function buildMediaHTML(p, masterIdx, mode) {
+            if (p.urdfPkg) {
+                const uFile = p.urdfFile || `${p.urdfPkg}.urdf`;
+                const url = `./assembly_viewer.html?pkg=${encodeURIComponent(p.urdfPkg)}&urdf=${encodeURIComponent(uFile)}&v=3`;
+                return `<iframe src="${url}" style="width:100%;height:100%;border:0;" title="${p.title}"></iframe>`;
+            }
+            const renderPath = `./renders/${p.fileId}.png`;
+            const glbPath = `./models_3d/${p.fileId}.${p.modelExt || "glb"}`;
+
+            if (mode === "3d" && p.has3D) {
+                return `<model-viewer src="${glbPath}" camera-controls auto-rotate rotation-per-second="18deg" camera-orbit="35deg 65deg auto" environment-image="neutral" exposure="0.85" tone-mapping="neutral" shadow-intensity="1.2" shadow-softness="0.8"></model-viewer>`;
+            }
+            if (p.hasRender) {
+                return `<img src="${renderPath}" alt="${p.title}" title="Click to zoom" onclick="openInspector(${masterIdx}, '2d')" onerror="handleImgError(this, '${renderPath}')">`;
+            }
+            return `<div class="placeholder"><strong>${p.id} Preview</strong>Media coming soon</div>`;
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById("projectGrid");
+            const filtered = PROJECTS.map((p, masterIdx) => ({ p, masterIdx })).filter(({ p }) => {
+                if (p.published === false) return false;
+                const matchCat = currentCategory === "all" || p.category === currentCategory;
+                const blob = `${p.id} ${p.title} ${p.tools} ${p.materialMass} ${p.manufacturing} ${p.note} ${(p.tags || []).join(" ")}`.toLowerCase();
+                return matchCat && blob.includes(searchQuery);
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="placeholder" style="grid-column:1/-1;padding:3rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;">No published projects in this category yet.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(({ p, masterIdx }) => {
+                const isUrdf = Boolean(p.urdfPkg);
+                const defaultMode = p.has3D ? "3d" : "2d";
+                const defaultFinish = p.defaultFinish || "al";
+
+                let viewportOverlay = "";
+                if (!isUrdf) {
+                    const finishBtn = p.has3D
+                        ? `<button class="vp-btn" data-role="finish" data-finish="${defaultFinish}" style="display:${defaultMode === "3d" ? "inline-block" : "none"}" onclick="cycleCardFinish(this)">Finish: ${FINISH_LABELS[defaultFinish]}</button>`
+                        : "";
+                    const toggleBtn = (p.has3D && p.hasRender)
+                        ? `<button class="vp-btn vp-btn-accent" data-role="toggle" data-mode="${defaultMode}" onclick="toggleView(this, ${masterIdx})">${defaultMode === "3d" ? "2D Render" : "3D Spin"}</button>`
+                        : "";
+                    const expandBtn = (p.has3D || p.hasRender)
+                        ? `<button class="vp-btn" title="Full-screen inspect" onclick="openInspectorFromCard(this, ${masterIdx})">&#x26F6;</button>`
+                        : "";
+
+                    viewportOverlay = `
+            <span class="badge-id">${p.id}</span>
+            <div class="viewport-controls">${finishBtn}${toggleBtn}${expandBtn}</div>
+            ${defaultMode === "3d" ? `<span class="spin-hint">Drag to spin</span>` : ""}
+            <div class="wm-diagonal"><span>${PROFILE.watermark}</span></div>
+            <span class="wm-stamp">${PROFILE.watermark} // cad</span>
+          `;
+                }
+
+                const actions = [];
+                if (isUrdf) {
+                    const uFile = p.urdfFile || `${p.urdfPkg}.urdf`;
+                    const viewerUrl = `./assembly_viewer.html?pkg=${encodeURIComponent(p.urdfPkg)}&urdf=${encodeURIComponent(uFile)}&v=3`;
+                    actions.push(`<a class="btn btn-primary" href="${viewerUrl}" target="_blank" onclick="trackEvent('open-assembly-${p.fileId}')">Full-Screen Assembly</a>`);
+                }
+                if (p.hasUrdfZip) actions.push(`<a class="btn btn-step" href="./urdf_models/${p.urdfPkg}.zip" download onclick="trackEvent('dl-urdf-zip-${p.fileId}')">&#11015; Download URDF (.ZIP)</a>`);
+                if (p.hasStep) actions.push(`<a class="btn btn-step" href="./step_files/${p.fileId}.step" download onclick="trackEvent('dl-step-${p.fileId}')">&#11015; Download .STEP</a>`);
+                if (p.hasPdf) actions.push(`<a class="btn" href="./drawings/${p.fileId}.pdf" target="_blank" onclick="trackEvent('dl-pdf-${p.fileId}')">2D Drawing (PDF)</a>`);
+                if (p.demoUrl) actions.push(`<a class="btn btn-video" href="${p.demoUrl}" target="_blank" onclick="trackEvent('watch-demo-${p.id}')">&#9654; Watch Demo</a>`);
+                if (p.tutorialUrl) actions.push(`<a class="btn btn-video" href="${p.tutorialUrl}" target="_blank" onclick="trackEvent('watch-tutorial-${p.id}')">&#9654; Build Reference</a>`);
+                if (p.codeUrl) actions.push(`<a class="btn" href="${p.codeUrl}" target="_blank" onclick="trackEvent('click-code-${p.id}')">View Code</a>`);
+
+                const chipsHTML = (p.tags && p.tags.length)
+                    ? `<div class="spec-chips">${p.tags.map(t => `<span class="spec-chip">${t}</span>`).join("")}</div>`
+                    : "";
+
+                return `
+          <article class="card" data-idx="${masterIdx}">
+            <div class="media-wrap ${isUrdf ? "is-urdf" : ""}">
+              ${viewportOverlay}
+              <div class="media-slot" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+                ${buildMediaHTML(p, masterIdx, defaultMode)}
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-cat">${p.id} &bull; ${CAT_LABELS[p.category] || p.category}</div>
+              <h3>${p.title}</h3>
+              ${chipsHTML}
+              <ul class="specs">
+                <li><strong>Material &amp; Spec:</strong> ${p.materialMass}</li>
+                <li><strong>Process:</strong> ${p.manufacturing}</li>
+                <li><strong>Engineering Note:</strong> ${p.note}</li>
+              </ul>
+              <div class="card-actions">${actions.join("")}</div>
+            </div>
+          </article>
+        `;
+            }).join("");
+
+            grid.querySelectorAll(".card").forEach(card => {
+                const idx = Number(card.dataset.idx);
+                const slot = card.querySelector(".media-slot");
+                bindModelViewer(slot, PROJECTS[idx].defaultFinish || "al");
+            });
+        }
+
+        function cycleCardFinish(btn) {
+            const card = btn.closest(".card");
+            const mv = card.querySelector("model-viewer");
+            if (!mv) return;
+            const cur = btn.dataset.finish || "al";
+            const next = FINISH_ORDER[(FINISH_ORDER.indexOf(cur) + 1) % FINISH_ORDER.length];
+            btn.dataset.finish = next;
+            btn.textContent = `Finish: ${FINISH_LABELS[next]}`;
+            mv.dataset.finish = next;
+            applyFinish(mv, next);
+        }
+
+        function toggleView(btn, masterIdx) {
+            const p = PROJECTS[masterIdx];
+            const wrap = btn.closest(".media-wrap");
+            const slot = wrap.querySelector(".media-slot");
+            const finishBtn = wrap.querySelector('[data-role="finish"]');
+            const nextMode = btn.dataset.mode === "3d" ? "2d" : "3d";
+
+            btn.dataset.mode = nextMode;
+            btn.textContent = nextMode === "3d" ? "2D Render" : "3D Spin";
+            if (finishBtn) finishBtn.style.display = nextMode === "3d" ? "inline-block" : "none";
+
+            const oldHint = wrap.querySelector(".spin-hint");
+            if (oldHint) oldHint.remove();
+
+            slot.innerHTML = buildMediaHTML(p, masterIdx, nextMode);
+            if (nextMode === "3d") {
+                wrap.insertAdjacentHTML("beforeend", `<span class="spin-hint">Drag to rotate &bull; Scroll to zoom</span>`);
+                bindModelViewer(slot, finishBtn ? finishBtn.dataset.finish : (p.defaultFinish || "al"));
+            }
+        }
+
+        function openInspectorFromCard(btn, masterIdx) {
+            const wrap = btn.closest(".media-wrap");
+            const toggleBtn = wrap.querySelector('[data-role="toggle"]');
+            const finishBtn = wrap.querySelector('[data-role="finish"]');
+            const mode = toggleBtn ? toggleBtn.dataset.mode : (PROJECTS[masterIdx].has3D ? "3d" : "2d");
+            const finish = finishBtn ? finishBtn.dataset.finish : (PROJECTS[masterIdx].defaultFinish || "al");
+            openInspector(masterIdx, mode, finish);
+        }
+
+        function openInspector(masterIdx, mode, finishKey) {
+            const p = PROJECTS[masterIdx];
+            const lbMedia = document.getElementById("lbMedia");
+            const lbTools = document.getElementById("lbTools");
+            const finish = finishKey || p.defaultFinish || "al";
+
+            document.getElementById("lbTitle").textContent = `${p.id}  ${p.title}`;
+            document.getElementById("lbStamp").textContent = `${PROFILE.watermark} // verified cad`;
+
+            if (mode === "3d" && p.has3D) {
+                const glbPath = `./models_3d/${p.fileId}.${p.modelExt || "glb"}`;
+                lbMedia.innerHTML = `
+          <model-viewer id="modalMV" src="${glbPath}" camera-controls auto-rotate rotation-per-second="14deg" camera-orbit="35deg 65deg auto" environment-image="neutral" exposure="0.85" tone-mapping="neutral" shadow-intensity="1.2" shadow-softness="0.8"></model-viewer>
+          <div class="wm-diagonal"><span>${PROFILE.watermark}</span></div>
+          <span class="wm-stamp">${PROFILE.watermark} // cad</span>
+        `;
+                bindModelViewer(lbMedia, finish);
+                lbTools.innerHTML = `
+          <button class="vp-btn" onclick="setModalFinish('al')">Al 6061</button>
+          <button class="vp-btn" onclick="setModalFinish('steel')">Steel</button>
+          <button class="vp-btn" onclick="setModalFinish('cad')">Original CAD</button>
+          <button class="vp-btn vp-btn-accent" onclick="resetModalCamera()">Reset View</button>
+          <button class="vp-btn" onclick="closeLightbox()">ESC / Close</button>
+        `;
+            } else {
+                lbMedia.innerHTML = `
+          <img src="./renders/${p.fileId}.png" alt="${p.title}" />
+          <div class="wm-diagonal"><span>${PROFILE.watermark}</span></div>
+          <span class="wm-stamp">${PROFILE.watermark} // cad</span>
+        `;
+                lbTools.innerHTML = `<button class="vp-btn" onclick="closeLightbox()">ESC / Close</button>`;
+            }
+
+            document.getElementById("lightbox").classList.add("open");
+        }
+
+        function setModalFinish(finishKey) {
+            const mv = document.getElementById("modalMV");
+            if (!mv) return;
+            mv.dataset.finish = finishKey;
+            applyFinish(mv, finishKey);
+        }
+
+        function resetModalCamera() {
+            const mv = document.getElementById("modalMV");
+            if (!mv) return;
+            mv.cameraOrbit = "35deg 65deg auto";
+            mv.fieldOfView = "auto";
+        }
+
+        function closeLightbox(event) {
+            if (!event || event.target.id === "lightbox") {
+                document.getElementById("lightbox").classList.remove("open");
+                document.getElementById("lbMedia").innerHTML = "";
+            }
+        }
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") closeLightbox();
+        });
+
+        function renderTable() {
+            const live = getLiveProjects();
+            document.getElementById("cadTableBody").innerHTML = live.map(p => {
+                const links = [];
+                if (p.urdfPkg) {
+                    const uFile = p.urdfFile || `${p.urdfPkg}.urdf`;
+                    links.push(`<a href="./assembly_viewer.html?pkg=${encodeURIComponent(p.urdfPkg)}&urdf=${encodeURIComponent(uFile)}&v=3" target="_blank" onclick="trackEvent('table-assembly-${p.fileId}')">Live URDF</a>`);
+                }
+                if (p.hasUrdfZip) links.push(`<a href="./urdf_models/${p.urdfPkg}.zip" download onclick="trackEvent('table-urdf-zip-${p.fileId}')">.ZIP</a>`);
+                if (p.hasStep) links.push(`<a href="./step_files/${p.fileId}.step" download onclick="trackEvent('table-step-${p.fileId}')">.STEP</a>`);
+                if (p.hasPdf) links.push(`<a href="./drawings/${p.fileId}.pdf" target="_blank" onclick="trackEvent('table-pdf-${p.fileId}')">2D PDF</a>`);
+                if (p.has3D) links.push(`<a href="./models_3d/${p.fileId}.${p.modelExt || "glb"}" download onclick="trackEvent('table-glb-${p.fileId}')">.GLB</a>`);
+                if (p.demoUrl) links.push(`<a href="${p.demoUrl}" target="_blank" onclick="trackEvent('table-demo-${p.id}')">Demo</a>`);
+                if (p.tutorialUrl) links.push(`<a href="${p.tutorialUrl}" target="_blank" onclick="trackEvent('table-tut-${p.id}')">Tutorial</a>`);
+                if (p.codeUrl) links.push(`<a href="${p.codeUrl}" target="_blank" onclick="trackEvent('table-code-${p.id}')">GitHub</a>`);
+                return `
+          <tr>
+            <td class="mono">${p.id}</td>
+            <td><strong>${p.title}</strong></td>
+            <td>${p.tools}</td>
+            <td>${p.materialMass}</td>
+            <td>${links.join("") || "In Progress"}</td>
+          </tr>
+        `;
+            }).join("");
+        }
+
+        document.getElementById("filterTabs").addEventListener("click", e => {
+            if (!e.target.classList.contains("tab")) return;
+            document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+            e.target.classList.add("active");
+            currentCategory = e.target.dataset.cat;
+            renderProjects();
+        });
+
+        document.getElementById("searchInput").addEventListener("input", e => {
+            searchQuery = e.target.value.trim().toLowerCase();
+            renderProjects();
+        });
+
+        renderHero();
+        renderHighlights();
+        renderEducation();
+        renderProjects();
+        renderTable();
+
+        // Displays total live visits automatically once enabled in GoatCounter Settings
+        fetch("https://basha8022.goatcounter.com/counter/TOTAL.json")
+            .then(r => (r.ok ? r.json() : null))
+            .then(d => {
+                if (d && d.count) {
+                    document.getElementById("liveVisits").textContent = `Visits: ${d.count}`;
+                }
+            })
+            .catch(() => { });
+    </script>
+
+    <!-- Free Privacy-Friendly Visit & Download Analytics -->
+    <script data-goatcounter="https://basha8022.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+
+</html>
