@@ -52,12 +52,20 @@
             left: 8px;
             right: 8px;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
             pointer-events: none;
             z-index: 10;
-            gap: 6px;
+        }
+
+        .hud-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             flex-wrap: wrap;
+            gap: 6px;
         }
 
         .pill {
@@ -109,14 +117,12 @@
             background: rgba(52, 211, 153, 0.12);
         }
 
-        /* Quick CAD Orthographic / Iso View Bar */
+        /* Quick CAD View Bar  flows cleanly below the top row, never overlaps */
         .view-bar {
-            position: fixed;
-            top: 42px;
-            left: 8px;
             display: flex;
             gap: 4px;
-            z-index: 10;
+            flex-wrap: wrap;
+            pointer-events: auto;
         }
 
         .vbtn {
@@ -127,7 +133,7 @@
             font-family: var(--mono);
             font-size: 10px;
             font-weight: 600;
-            padding: 3px 6px;
+            padding: 3px 7px;
             border-radius: 5px;
             transition: 0.15s;
         }
@@ -201,31 +207,33 @@
     </style>
 
     <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-      "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/",
-      "urdf-loader": "https://cdn.jsdelivr.net/npm/urdf-loader@0.13.1/src/URDFLoader.js"
-    }
+{
+  "imports": {
+    "three": "./libs/three/build/three.module.js",
+    "three/examples/jsm/": "./libs/three/examples/jsm/",
+    "urdf-loader": "./libs/urdf-loader/src/URDFLoader.js"
   }
-  </script>
+}
+</script>
 </head>
 
 <body>
     <div class="hud-top">
-        <span class="pill" id="titlePill">basha8022 <span>// urdf</span></span>
-        <div class="hud-btns">
-            <button class="btn active" id="orbitBtn" title="Toggle 360 degree camera rotation">&#8635; 360&deg;</button>
-            <button class="btn active" id="playBtn" title="Toggle joint motion">&#10074;&#10074; Move</button>
-            <button class="btn" id="resetBtn">Reset</button>
+        <div class="hud-row">
+            <span class="pill" id="titlePill">basha8022 <span>// urdf</span></span>
+            <div class="hud-btns">
+                <button class="btn active" id="orbitBtn" title="Toggle 360 degree camera rotation">&#8635;
+                    360&deg;</button>
+                <button class="btn active" id="playBtn" title="Toggle joint motion">&#10074;&#10074; Move</button>
+                <button class="btn" id="resetBtn">Reset</button>
+            </div>
         </div>
-    </div>
-
-    <div class="view-bar">
-        <button class="vbtn" data-view="iso">Iso</button>
-        <button class="vbtn" data-view="front">Front</button>
-        <button class="vbtn" data-view="side">Side</button>
-        <button class="vbtn" data-view="top">Top</button>
+        <div class="view-bar">
+            <button class="vbtn" data-view="iso">Iso</button>
+            <button class="vbtn" data-view="front">Front</button>
+            <button class="vbtn" data-view="side">Side</button>
+            <button class="vbtn" data-view="top">Top</button>
+        </div>
     </div>
 
     <div id="status">Loading URDF assembly &amp; meshes...</div>
@@ -357,7 +365,6 @@
                 }
             }
 
-            // Restore current joint positions
             saved.forEach(([name, val]) => robot.setJointValue(name, val));
         }
 
@@ -372,7 +379,6 @@
             btn.innerHTML = isPlaying ? "&#10074;&#10074; Move" : "&#9654; Move";
         }
 
-        // Pause auto-orbit when user grabs & drags manually
         controls.addEventListener("start", () => {
             userMovedCamera = true;
             if (controls.autoRotate) {
@@ -529,7 +535,6 @@
             }
         );
 
-        // ResizeObserver fixes small-card iframe sizing immediately on load & rotation
         function handleResize() {
             const w = wrap.clientWidth;
             const h = wrap.clientHeight;
