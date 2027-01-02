@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<robot name="c_01_robot_arm_description">
+  <link name="base_link">
+    <!-- sw2robot key="robot_arm_1_1" material="1060 Alloy" appearance="metal/aluminum/satin finish aluminum" density="2700" inertia="solidworks" -->
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://c_01_robot_arm_description/meshes/robot_arm_1_1.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://c_01_robot_arm_description/meshes/robot_arm_1_1.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-1.266693424e-06 4.381786781e-06 0.005039309027" rpy="0 0 0" />
+      <mass value="0.0172242" />
+      <inertia ixx="9.97735e-07" ixy="-2.82042e-10" ixz="-5.77249e-11" iyy="9.98625e-07" iyz="2.02203e-10" izz="1.6033e-06" />
+    </inertial>
+  </link>
+  <link name="robot_arm_2_1">
+    <!-- sw2robot key="robot_arm_2_1" material="1060 Alloy" appearance="metal/aluminum/satin finish aluminum" density="2700" inertia="solidworks" -->
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://c_01_robot_arm_description/meshes/robot_arm_2_1.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://c_01_robot_arm_description/meshes/robot_arm_2_1.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-2.334340037e-05 0.005724810883 -1.195699173e-05" rpy="0 0 0" />
+      <mass value="0.00975793" />
+      <inertia ixx="5.7334e-07" ixy="1.74564e-09" ixz="-1.49146e-08" iyy="7.19519e-07" iyz="1.29946e-09" izz="5.85602e-07" />
+    </inertial>
+  </link>
+  <link name="robot_arm_3_1">
+    <!-- sw2robot key="robot_arm_3_1" material="1060 Alloy" appearance="metal/aluminum/satin finish aluminum" density="2700" inertia="solidworks" -->
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://c_01_robot_arm_description/meshes/robot_arm_3_1.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://c_01_robot_arm_description/meshes/robot_arm_3_1.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.0137049594 0.003600753206 0.01389581105" rpy="0 0 0" />
+      <mass value="0.00586477" />
+      <inertia ixx="7.41405e-07" ixy="1.01877e-07" ixz="4.4877e-07" iyy="1.01168e-06" iyz="-1.49511e-07" izz="3.8876e-07" />
+    </inertial>
+  </link>
+  <link name="robot_arm_4_2">
+    <!-- sw2robot key="robot_arm_4_2" material="1060 Alloy" appearance="metal/aluminum/satin finish aluminum" density="2700" inertia="solidworks" -->
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://c_01_robot_arm_description/meshes/robot_arm_4_2.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://c_01_robot_arm_description/meshes/robot_arm_4_2.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.0194224923 0.001176335259 0.01069804009" rpy="0 0 0" />
+      <mass value="0.00450173" />
+      <inertia ixx="2.36013e-07" ixy="1.22187e-07" ixz="3.44062e-07" iyy="8.61434e-07" iyz="-6.66079e-08" izz="6.90621e-07" />
+    </inertial>
+  </link>
+  <joint name="robot_arm_2_1__robot_arm_1_1" type="continuous">
+    <origin xyz="0 0 0.01" rpy="1.570796327 0 3.141592654" />
+    <parent link="base_link" />
+    <child link="robot_arm_2_1" />
+    <axis xyz="0 -1 0" />
+    <!-- mates: CONCENTRIC, COINCIDENT, CONCENTRIC, COINCIDENT -->
+    <!-- sw2robot-note: geo: free rotation about mate axis (1 DOF); config sets continuous (inference said revolute) -->
+    <!-- sw2robot-drive: free; no motor on its axis -->
+  </joint>
+  <joint name="robot_arm_2_1__robot_arm_3_1" type="revolute">
+    <origin xyz="0.002892199536 0.013 0.001971086463" rpy="0 0 0" />
+    <parent link="robot_arm_2_1" />
+    <child link="robot_arm_3_1" />
+    <axis xyz="0.82634272 0 0.56316756" />
+    <limit lower="-3.14159" upper="0.42586" effort="10" velocity="3.14" />
+    <!-- mates: CONCENTRIC, COINCIDENT, CONCENTRIC, COINCIDENT -->
+    <!-- sw2robot-note: geo: free rotation about mate axis (1 DOF) -->
+    <!-- sw2robot-drive: free; no motor on its axis -->
+  </joint>
+  <joint name="robot_arm_3_1__robot_arm_4_2" type="revolute">
+    <origin xyz="-0.02615415244 0.01031263805 0.03216146462" rpy="0 0 0" />
+    <parent link="robot_arm_3_1" />
+    <child link="robot_arm_4_2" />
+    <axis xyz="-0.10409611 -0.98276855 0.15274151" />
+    <limit lower="-3.31613" upper="2.37365" effort="10" velocity="3.14" />
+    <!-- mates: CONCENTRIC, COINCIDENT, CONCENTRIC, COINCIDENT -->
+    <!-- sw2robot-note: geo: free rotation about mate axis (1 DOF) -->
+    <!-- sw2robot-drive: free; no motor on its axis -->
+  </joint>
+</robot>

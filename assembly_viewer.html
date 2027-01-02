@@ -7,12 +7,13 @@
     <title>Interactive URDF Assembly Studio | basha8022</title>
     <style>
         :root {
-            --panel: rgba(10, 16, 28, 0.88);
+            --panel: rgba(10, 16, 28, 0.86);
             --border: #243552;
             --text: #f3f6fb;
             --muted: #94a3b8;
             --accent: #38bdf8;
             --green: #34d399;
+            --danger: #f87171;
             --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         }
 
@@ -54,7 +55,7 @@
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 6px;
+            gap: 5px;
             pointer-events: none;
             z-index: 10;
         }
@@ -65,7 +66,7 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 6px;
+            gap: 5px;
         }
 
         .pill {
@@ -75,7 +76,7 @@
             border-left: 3px solid var(--green);
             color: var(--text);
             font-family: var(--mono);
-            font-size: 10.5px;
+            font-size: 10px;
             font-weight: 600;
             padding: 4px 8px;
             border-radius: 6px;
@@ -88,7 +89,7 @@
 
         .hud-btns {
             display: flex;
-            gap: 5px;
+            gap: 4px;
             flex-wrap: wrap;
         }
 
@@ -99,9 +100,9 @@
             border: 1px solid var(--border);
             color: var(--text);
             font-family: var(--mono);
-            font-size: 10.5px;
+            font-size: 10px;
             font-weight: 600;
-            padding: 4px 8px;
+            padding: 4px 7px;
             border-radius: 6px;
             transition: 0.15s;
         }
@@ -117,7 +118,19 @@
             background: rgba(52, 211, 153, 0.12);
         }
 
-        /* Quick CAD View Bar  flows cleanly below the top row, never overlaps */
+        .btn.esc-btn {
+            display: none;
+            border-color: rgba(248, 113, 113, 0.55);
+            color: var(--danger);
+        }
+
+        .btn.esc-btn:hover {
+            background: rgba(248, 113, 113, 0.15);
+            border-color: var(--danger);
+            color: #fecaca;
+        }
+
+        /* Quick CAD View Bar */
         .view-bar {
             display: flex;
             gap: 4px;
@@ -131,9 +144,9 @@
             border: 1px solid var(--border);
             color: var(--muted);
             font-family: var(--mono);
-            font-size: 10px;
+            font-size: 9.5px;
             font-weight: 600;
-            padding: 3px 7px;
+            padding: 3px 6px;
             border-radius: 5px;
             transition: 0.15s;
         }
@@ -143,37 +156,40 @@
             color: var(--accent);
         }
 
+        /* Slim Bottom Joint Sliders */
         .controls-panel {
             position: fixed;
-            bottom: 8px;
-            left: 8px;
-            right: 8px;
+            bottom: 6px;
+            left: 6px;
+            right: 6px;
             background: var(--panel);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 6px 10px;
+            border-radius: 7px;
+            padding: 4px 7px;
             z-index: 10;
-            max-height: 96px;
+            max-height: 60px;
             overflow-y: auto;
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 3px 8px;
             align-items: center;
         }
 
         .joint-row {
             display: flex;
             align-items: center;
-            gap: 8px;
-            flex: 1 1 180px;
+            gap: 5px;
+            flex: 1 1 135px;
             font-family: var(--mono);
-            font-size: 10.5px;
+            font-size: 9px;
+            opacity: 0.6;
+            transition: opacity 0.2s ease, filter 0.2s ease;
         }
 
         .joint-row label {
             color: var(--muted);
-            min-width: 64px;
-            max-width: 115px;
+            min-width: 48px;
+            max-width: 85px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -181,14 +197,48 @@
 
         .joint-row input[type="range"] {
             flex: 1;
+            height: 3px;
             accent-color: var(--accent);
             cursor: pointer;
         }
 
         .joint-val {
-            color: var(--accent);
-            min-width: 40px;
+            color: var(--muted);
+            min-width: 30px;
             text-align: right;
+        }
+
+        /* Glow ONLY on the joint currently moving */
+        .joint-row.moving {
+            opacity: 1;
+        }
+
+        .joint-row.moving label {
+            color: var(--text);
+        }
+
+        .joint-row.moving .joint-val {
+            color: var(--green);
+            font-weight: 700;
+            text-shadow: 0 0 6px rgba(52, 211, 153, 0.75);
+        }
+
+        .joint-row.moving input[type="range"] {
+            accent-color: var(--green);
+            filter: drop-shadow(0 0 5px rgba(52, 211, 153, 0.85));
+        }
+
+        /* Hide-UI Mode: keeps basha8022 // tag visible, hides only buttons & sliders */
+        body.ui-hidden .view-bar,
+        body.ui-hidden #orbitBtn,
+        body.ui-hidden #playBtn,
+        body.ui-hidden #resetBtn,
+        body.ui-hidden .controls-panel {
+            display: none !important;
+        }
+
+        body.ui-hidden .hud-row {
+            justify-content: space-between;
         }
 
         #status {
@@ -207,14 +257,14 @@
     </style>
 
     <script type="importmap">
-{
-  "imports": {
-    "three": "./libs/three/build/three.module.js",
-    "three/examples/jsm/": "./libs/three/examples/jsm/",
-    "urdf-loader": "./libs/urdf-loader/src/URDFLoader.js"
+  {
+    "imports": {
+      "three": "./libs/three/build/three.module.js",
+      "three/examples/jsm/": "./libs/three/examples/jsm/",
+      "urdf-loader": "./libs/urdf-loader/src/URDFLoader.js"
+    }
   }
-}
-</script>
+  </script>
 </head>
 
 <body>
@@ -226,6 +276,8 @@
                     360&deg;</button>
                 <button class="btn active" id="playBtn" title="Toggle joint motion">&#10074;&#10074; Move</button>
                 <button class="btn" id="resetBtn">Reset</button>
+                <button class="btn" id="hideUiBtn" title="Hide or show controls">Hide</button>
+                <button class="btn esc-btn" id="escBtn" title="Exit full-screen (Esc)">&#10005; Esc</button>
             </div>
         </div>
         <div class="view-bar">
@@ -254,6 +306,34 @@
 
         document.getElementById("titlePill").innerHTML = `basha8022 <span>// ${pkg}</span>`;
 
+        // --- Full-Screen Esc / Back Button (only shown outside iframe cards) ---
+        const isFullScreenTab = window.self === window.top;
+        const escBtn = document.getElementById("escBtn");
+        function exitFullScreen() {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.close();
+                setTimeout(() => {
+                    window.location.href = "./index.html#projects";
+                }, 150);
+            }
+        }
+        if (isFullScreenTab) {
+            escBtn.style.display = "inline-block";
+            escBtn.addEventListener("click", exitFullScreen);
+            window.addEventListener("keydown", e => {
+                if (e.key === "Escape") exitFullScreen();
+            });
+        }
+
+        // --- Hide / Show UI Toggle ---
+        const hideUiBtn = document.getElementById("hideUiBtn");
+        hideUiBtn.addEventListener("click", () => {
+            const hidden = document.body.classList.toggle("ui-hidden");
+            hideUiBtn.textContent = hidden ? "UI" : "Hide";
+        });
+
         const wrap = document.getElementById("canvas-wrap");
         const scene = new THREE.Scene();
 
@@ -278,7 +358,7 @@
         controls.minPolarAngle = 0;
         controls.maxPolarAngle = Math.PI;
         controls.autoRotate = true;
-        controls.autoRotateSpeed = 1.6;
+        controls.autoRotateSpeed = 1.4;
 
         scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x1e293b, 1.45));
         const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
@@ -303,9 +383,87 @@
         let robot = null;
         let movableJoints = [];
         let isPlaying = true;
-        let simTime = 0;
         let baseRadius = 0.35;
         let userMovedCamera = false;
+
+        // --- Full-Range Randomized Sequential & Combination Motion Planner ---
+        let motionQueue = [];
+        let activeStep = null;
+
+        function resetMotionPlanner() {
+            motionQueue = [];
+            activeStep = null;
+            movableJoints.forEach(([, j]) => j._ui && j._ui.row.classList.remove("moving"));
+        }
+
+        function getCurrentJointVals() {
+            return movableJoints.map(([, j]) => parseFloat(j._ui.input.value) || 0);
+        }
+
+        function randomSafeTarget(j, prevVal) {
+            const { min, max } = j._ui;
+            const span = max - min;
+            const lo = min + span * 0.1;
+            const hi = max - span * 0.1;
+            let target = lo + Math.random() * (hi - lo);
+            if (Math.abs(target - prevVal) < span * 0.25) {
+                target = prevVal > (min + max) / 2
+                    ? lo + Math.random() * (span * 0.3)
+                    : hi - Math.random() * (span * 0.3);
+            }
+            return target;
+        }
+
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const r = Math.floor(Math.random() * (i + 1));
+                [a[i], a[r]] = [a[r], a[i]];
+            }
+            return a;
+        }
+
+        function buildNextMotionQueue() {
+            const n = movableJoints.length;
+            if (!n) return;
+            const simVals = getCurrentJointVals();
+            const allIdx = Array.from({ length: n }, (_, i) => i);
+
+            const pushMove = (indices, minDur = 0.85, maxDur = 1.35, minPause = 0.45, maxPause = 0.75) => {
+                const nextVals = [...simVals];
+                indices.forEach(i => {
+                    nextVals[i] = randomSafeTarget(movableJoints[i][1], simVals[i]);
+                    simVals[i] = nextVals[i];
+                });
+                const duration = minDur + Math.random() * (maxDur - minDur);
+                const pause = minPause + Math.random() * (maxPause - minPause);
+                motionQueue.push({ targetVals: nextVals, duration, pause });
+            };
+
+            // 1. One-by-one sequence in shuffled order (each moves -> complete stop)
+            shuffle(allIdx).forEach(i => pushMove([i], 0.85, 1.25, 0.45, 0.7));
+
+            if (n >= 2) {
+                // 2. Random 2-joint combinations -> complete stop
+                const pairs = [];
+                for (let i = 0; i < n; i++) {
+                    for (let k = i + 1; k < n; k++) pairs.push([i, k]);
+                }
+                shuffle(pairs).slice(0, Math.min(2, pairs.length)).forEach(pair => {
+                    pushMove(pair, 1.0, 1.4, 0.5, 0.75);
+                });
+
+                // 3. Random single joint move -> complete stop
+                pushMove([Math.floor(Math.random() * n)], 0.8, 1.15, 0.45, 0.65);
+
+                // 4. All joints coordinated random pose -> complete stop
+                pushMove(allIdx, 1.15, 1.55, 0.6, 0.85);
+            }
+        }
+
+        function easeInOutCubic(t) {
+            return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
 
         function getFitDistance() {
             const w = Math.max(wrap.clientWidth, 1);
@@ -315,7 +473,7 @@
             const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
             const distV = baseRadius / Math.sin(vFov / 2);
             const distH = baseRadius / Math.sin(hFov / 2);
-            return Math.max(distV, distH) * 1.28;
+            return Math.max(distV, distH) * 1.42;
         }
 
         function setCameraView(viewName, stopOrbit = true) {
@@ -342,7 +500,6 @@
         function frameModel(forceResetCamera = false) {
             if (!robot) return;
 
-            // Measure cleanly at rest (0 deg) so swinging rods never shift the base off-center
             const saved = movableJoints.map(([name, j]) => [name, j.angle ?? 0]);
             movableJoints.forEach(([name]) => robot.setJointValue(name, 0));
 
@@ -369,8 +526,7 @@
         }
 
         function updateOrbitBtn() {
-            const btn = document.getElementById("orbitBtn");
-            btn.classList.toggle("active", controls.autoRotate);
+            document.getElementById("orbitBtn").classList.toggle("active", controls.autoRotate);
         }
 
         function updatePlayBtn() {
@@ -394,11 +550,13 @@
 
         document.getElementById("playBtn").addEventListener("click", () => {
             isPlaying = !isPlaying;
+            if (!isPlaying) movableJoints.forEach(([, j]) => j._ui && j._ui.row.classList.remove("moving"));
             updatePlayBtn();
         });
 
         document.getElementById("resetBtn").addEventListener("click", () => {
             isPlaying = false;
+            resetMotionPlanner();
             userMovedCamera = false;
             controls.autoRotate = true;
             updatePlayBtn();
@@ -429,7 +587,7 @@
             panel.innerHTML = "";
 
             if (!movableJoints.length) {
-                panel.innerHTML = `<span style="font-family:var(--mono);font-size:10.5px;color:var(--muted);">Drag to rotate 360&deg; &bull; Scroll/pinch to zoom</span>`;
+                panel.innerHTML = `<span style="font-family:var(--mono);font-size:10px;color:var(--muted);">Drag to rotate 360&deg; &bull; Scroll/pinch to zoom</span>`;
                 return;
             }
 
@@ -451,13 +609,14 @@
 
                 input.addEventListener("input", () => {
                     isPlaying = false;
+                    resetMotionPlanner();
                     updatePlayBtn();
                     const v = parseFloat(input.value);
                     loadedRobot.setJointValue(name, v);
                     valEl.innerHTML = isLinear ? `${v.toFixed(3)}m` : `${Math.round(v * 180 / Math.PI)}&deg;`;
                 });
 
-                joint._ui = { input, valEl, min, max, isLinear };
+                joint._ui = { row, input, valEl, min, max, isLinear };
                 panel.appendChild(row);
             });
         }
@@ -466,7 +625,6 @@
         const loader = new URDFLoader(manager);
         loader.packages = () => `./urdf_models/${pkg}`;
 
-        // Compatible with both 3-arg and 4-arg urdf-loader callbacks
         loader.loadMeshCb = (path, mgr, arg3, arg4) => {
             const onComplete = typeof arg3 === "function" ? arg3 : arg4;
             const lower = path.toLowerCase();
@@ -551,18 +709,43 @@
         function animate() {
             requestAnimationFrame(animate);
             const dt = Math.min(clock.getDelta(), 0.1);
+
             if (robot && isPlaying && movableJoints.length) {
-                simTime += dt;
-                movableJoints.forEach(([name, j], idx) => {
-                    const { min, max, input, valEl, isLinear } = j._ui;
-                    const mid = (min + max) / 2;
-                    const amp = (max - min) * 0.38;
-                    const val = mid + Math.sin(simTime * 1.6 + idx) * amp;
-                    robot.setJointValue(name, val);
-                    input.value = val;
-                    valEl.innerHTML = isLinear ? `${val.toFixed(3)}m` : `${Math.round(val * 180 / Math.PI)}&deg;`;
-                });
+                if (!activeStep) {
+                    if (!motionQueue.length) buildNextMotionQueue();
+                    const next = motionQueue.shift();
+                    activeStep = {
+                        startVals: getCurrentJointVals(),
+                        targetVals: next.targetVals,
+                        duration: next.duration,
+                        elapsed: 0,
+                        pause: next.pause,
+                        pauseElapsed: 0
+                    };
+                }
+
+                if (activeStep.elapsed < activeStep.duration) {
+                    activeStep.elapsed = Math.min(activeStep.elapsed + dt, activeStep.duration);
+                    const u = easeInOutCubic(activeStep.elapsed / activeStep.duration);
+                    movableJoints.forEach(([name, j], idx) => {
+                        const delta = activeStep.targetVals[idx] - activeStep.startVals[idx];
+                        const isMoving = Math.abs(delta) > 0.001;
+                        j._ui.row.classList.toggle("moving", isMoving);
+                        if (isMoving) {
+                            const val = activeStep.startVals[idx] + delta * u;
+                            robot.setJointValue(name, val);
+                            j._ui.input.value = val;
+                            j._ui.valEl.innerHTML = j._ui.isLinear ? `${val.toFixed(3)}m` : `${Math.round(val * 180 / Math.PI)}&deg;`;
+                        }
+                    });
+                } else if (activeStep.pauseElapsed < activeStep.pause) {
+                    movableJoints.forEach(([, j]) => j._ui.row.classList.remove("moving"));
+                    activeStep.pauseElapsed += dt;
+                } else {
+                    activeStep = null;
+                }
             }
+
             controls.update();
             renderer.render(scene, camera);
         }

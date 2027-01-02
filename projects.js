@@ -107,6 +107,28 @@ const PROJECTS = [
         tutorialUrl: ""
     },
     {
+        id: "ASM-02",
+        published: true,
+        category: "assembly",
+        title: "3 DOF Robotic Arm Moving Assembly (Interactive URDF)",
+        fileId: "01_robot_arm",
+        urdfPkg: "01_robot_arm",
+        urdfFile: "c_01_robot_arm_description.urdf",
+        hasUrdfZip: true,
+        hasRender: false,
+        has3D: false,
+        hasPdf: false,
+        hasStep: false,
+        tags: ["URDF Assembly", "Live Joint Sliders", "FreeCAD / SolidWorks", "Interactive Kinematics"],
+        tools: "SolidWorks / FreeCAD URDF Package",
+        materialMass: "Complete ROS/URDF Package | Verified Joint Axes & Meshes",
+        manufacturing: "Live Browser Kinematics + Downloadable .ZIP Package",
+        note: "Full URDF package with meshes, config, launch, and joint definitions. Drag the joint slider or click Auto-Move to test assembly motion directly in the browser.",
+        codeUrl: "https://github.com/basha8022/basha8022.github.io/tree/main/urdf_models/01_robot_arm",
+        demoUrl: "",
+        tutorialUrl: ""
+    },
+    {
         id: "CAD-02",
         published: true,
         category: "cad",
