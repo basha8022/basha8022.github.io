@@ -11,3 +11,7 @@ Thumbs.db
 *.mov
 *.avi
 *.coppelia.urdf
+.env
+.env.*
+!.env.example
+secrets.h
